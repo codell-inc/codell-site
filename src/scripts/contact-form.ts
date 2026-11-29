@@ -127,7 +127,9 @@ if (form && status && submitButton) {
       messageFields.splice(3, 0, ["monthly_renovation_count", "介護保険の住宅改修件数（月あたり）"]);
     }
     const formSummary = messageFields.filter(([field]) => businessDetails ||
-      !["employee_count", "department", "job_title"].includes(field)).map(([field, label]) => {
+      !["employee_count", "department", "job_title"].includes(field))
+      .filter(([field]) => !["employee_count", "department"].includes(field) || formData.get(field) !== null)
+      .map(([field, label]) => {
       const value = String(formData.get(field) ?? "").trim();
       return `${label}: ${value || "未入力"}`;
     }).join("\n\n");
