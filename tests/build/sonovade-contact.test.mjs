@@ -9,17 +9,17 @@ test("dedicated contact has only Sonovade inquiry types and existing EmailJS fie
   assert.match(contact, /rel="canonical" href="https:\/\/codell.jp\/sonovade\/contact\/"/);
   assert.match(contact, /data-product="sonovade"/);
   assert.equal([...contact.matchAll(/type="radio"/g)].length, 4);
-  for (const field of ["company_name", "employee_count", "department", "job_title", "name", "email", "type", "discovery_source", "discovery_other", "message"]) {
+  for (const field of ["company_name", "monthly_renovation_count", "job_title", "name", "email", "type", "discovery_source", "discovery_other", "message"]) {
     assert.match(contact, new RegExp(`name="${field}"`));
   }
   assert.doesNotMatch(contact, /KiDUKiについて|プロダクト開発相談|Codellを知ったきっかけ/);
   assert.match(contact, /ソノバデを知ったきっかけ/);
   assert.doesNotMatch(contact.match(/<textarea[^>]+>/)[0], /required/);
-  for (const field of ["company_name", "employee_count", "job_title", "name"]) {
+  for (const field of ["company_name", "job_title", "name"]) {
     assert.match(contact.match(new RegExp(`<(?:input|select)[^>]*name="${field}"[^>]*>`))[0], /required/);
   }
   assert.match(contact, /姓名/);
-  assert.doesNotMatch(contact.match(/<input[^>]*name="department"[^>]*>/)[0], /required/);
+  assert.doesNotMatch(contact, /name="employee_count"|name="department"/);
   assert.doesNotMatch(contact, /お名前|任意|field-required/);
 });
 
