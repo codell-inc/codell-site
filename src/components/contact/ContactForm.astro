@@ -23,26 +23,11 @@ const inquiries = [
   </div>
   {isSonovade && <>
     <div class="field">
-      <label for="contact-employees">従業員数 <span aria-hidden="true">*</span></label>
-      <select id="contact-employees" name="employee_count" required>
-        <option value="" disabled selected>選択してください</option>
-        <option value="1〜9名">1〜9名</option>
-        <option value="10〜49名">10〜49名</option>
-        <option value="50〜99名">50〜99名</option>
-        <option value="100〜299名">100〜299名</option>
-        <option value="300名以上">300名以上</option>
-      </select>
-    </div>
-    <div class="field">
       <label for="contact-renovation-count">介護保険の住宅改修は、月に何件ほど対応されていますか？</label>
       <select id="contact-renovation-count" name="monthly_renovation_count">
         <option value="" selected>選択してください</option>
         {["0件", "1〜9件", "10〜29件", "30〜49件", "50〜99件", "100件以上", "わからない"].map((range) => <option value={range}>{range}</option>)}
       </select>
-    </div>
-    <div class="field">
-      <label for="contact-department">部署</label>
-      <input type="text" id="contact-department" name="department" />
     </div>
     <div class="field">
       <label for="contact-job-title">役職 <span aria-hidden="true">*</span></label>
