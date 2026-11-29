@@ -123,6 +123,9 @@ if (form && status && submitButton) {
       ["discovery_other", "その他のきっかけ"],
       ["message", "問い合わせ内容"],
     ];
+    if (formData.get("monthly_renovation_count")) {
+      messageFields.splice(3, 0, ["monthly_renovation_count", "介護保険の住宅改修件数（月あたり）"]);
+    }
     const formSummary = messageFields.filter(([field]) => businessDetails ||
       !["employee_count", "department", "job_title"].includes(field)).map(([field, label]) => {
       const value = String(formData.get(field) ?? "").trim();
