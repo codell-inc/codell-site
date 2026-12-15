@@ -9,7 +9,7 @@ const routes = [
   ["/contact/", "contact/index.html", "/contact.html", "お問い合わせ"],
   ["/privacy/", "privacy/index.html", "/privacy/", "プライバシーポリシー"],
   ["/sonovade/", "sonovade/index.html", "/sonovade/", "ソノバデ"],
-  ["/sonovade/pricing/", "sonovade/pricing/index.html", "/sonovade/pricing/", "料金について"],
+  ["/sonovade/contact/", "sonovade/contact/index.html", "/sonovade/contact/", "お問い合わせ"],
 ];
 
 function attribute(tag, name) {

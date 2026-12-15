@@ -23,13 +23,15 @@ test("dedicated contact has only Sonovade inquiry types and existing EmailJS fie
   assert.doesNotMatch(contact, /お名前|任意|field-required/);
 });
 
-test("LP and pricing link to the dedicated inquiry page", async () => {
-  for (const page of ["sonovade/index.html", "sonovade/pricing/index.html"]) {
+test("LP and contact omit pricing and support press referrals", async () => {
+  assert.match(contact, /プレスリリース（PR TIMESなど）/);
+  assert.match(contact, /100〜299件.*300〜499件.*500件以上/s);
+  for (const page of ["sonovade/index.html", "sonovade/contact/index.html"]) {
     const html = await readFile(new URL(page, output), "utf8");
     assert.doesNotMatch(html, /contact\.html\?product=sonovade/);
     assert.match(html, /href="\/sonovade\/contact\/\?request=consultation"/);
     assert.match(html, /href="\/sonovade\/contact\/\?request=brochure"/);
-    if (page.includes("pricing")) assert.match(html, /href="\/sonovade\/contact\/\?request=quote"/);
+    assert.doesNotMatch(html, /料金|sonovade\/pricing/);
   }
 });
 

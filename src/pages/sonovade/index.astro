@@ -13,7 +13,7 @@ const steps = [
 <SonovadeLayout {title} {description}>
   <section class="product-hero" id="top" aria-labelledby="hero-title">
     <div class="container">
-      <p class="kicker">介護保険の住宅改修</p>
+      <p class="kicker">介護保険の住宅改修業者向け</p>
       <h1 id="hero-title">現地調査中に<wbr />即申請書類作成</h1>
       <p class="product-hero-lead">図面に入れた手すりを、見積と申請書類に。</p>
       <ol class="product-hero-screens">
@@ -152,7 +152,7 @@ const steps = [
         <ul>
           <li><img src="/sonovade/assets/lp/plan-icon.svg" width="24" height="24" alt="" />実際の操作を確認</li>
           <li><img src="/sonovade/assets/lp/document-icon.svg" width="24" height="24" alt="" />自社の書類に使えるか</li>
-          <li><img src="/sonovade/assets/lp/yen-icon.svg" width="24" height="24" alt="" />料金・導入の相談</li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v13H9l-5 5zM8 8h8M8 12h5"/></svg>導入の相談</li>
         </ul>
         <a class="button" href={contact}>30分の無料相談を申し込む</a>
         <p>導入のご相談もこちらからお願いいたします。</p>
@@ -164,3 +164,20 @@ const steps = [
     <img alt="" data-dialog-image />
   </dialog>
 </SonovadeLayout>
+
+<style is:global>
+  body:has(.product-hero) { --consultation-orange: #c34b0b; }
+  .product-hero .kicker {
+    font-size: clamp(16px, 1.6vw, 20px);
+    color: var(--consultation-orange);
+  }
+  body:has(.product-hero) .button[href*="request=consultation"] {
+    color: white;
+    background: var(--consultation-orange);
+    border-color: var(--consultation-orange);
+  }
+  body:has(.product-hero) .button[href*="request=consultation"]:hover {
+    background: #a63c05;
+    border-color: #a63c05;
+  }
+</style>

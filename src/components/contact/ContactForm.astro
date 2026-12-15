@@ -26,7 +26,7 @@ const inquiries = [
       <label for="contact-renovation-count">介護保険の住宅改修は、月に何件ほど対応されていますか？</label>
       <select id="contact-renovation-count" name="monthly_renovation_count">
         <option value="" selected>選択してください</option>
-        {["0件", "1〜9件", "10〜29件", "30〜49件", "50〜99件", "100件以上", "わからない"].map((range) => <option value={range}>{range}</option>)}
+        {["0件", "1〜9件", "10〜29件", "30〜49件", "50〜99件", "100〜299件", "300〜499件", "500件以上", "わからない"].map((range) => <option value={range}>{range}</option>)}
       </select>
     </div>
     <div class="field">
@@ -63,6 +63,7 @@ const inquiries = [
       <option value="イベントから">イベントから</option>
       <option value="友人から">友人から</option>
       <option value="新聞から">新聞から</option>
+      {isSonovade && <option value="プレスリリース（PR TIMESなど）">プレスリリース（PR TIMESなど）</option>}
       <option value="その他">その他</option>
     </select>
   </div>
