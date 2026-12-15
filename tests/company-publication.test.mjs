@@ -15,7 +15,7 @@ async function fixture(t, { fullAssets = false, override, canonicalOrigin = "htt
     ["/contact.html", contact], ["/contact/", contact],
     ["/privacy/", html("/privacy/", "プライバシーポリシー")],
     ["/sonovade/", html("/sonovade/", "ソノバデ")],
-    ["/sonovade/pricing/", html("/sonovade/pricing/", "料金について")],
+    ["/sonovade/contact/", html("/sonovade/contact/", "お問い合わせ")],
     ["/_astro/company.css", Buffer.from("body { color: black; }")],
     ["/assets/codell-logo.svg", Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"></svg>')],
     ["/assets/main-visual-1920.webp", Buffer.alloc(2048, 47)],
