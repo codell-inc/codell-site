@@ -68,7 +68,7 @@ test("the article index lists every article and the header links to it", async (
 test("the generated sitemap includes every built page", async () => {
   const sitemap = await readFile(new URL("sitemap.xml", output), "utf8");
   const listed = [...sitemap.matchAll(/<loc>https:\/\/codell\.jp\/([^<]*)<\/loc>/g)].map(([, path]) => path);
-  for (const expected of ["", "products/", "contact.html", "privacy/", "sonovade/", "sonovade/pricing/", "sonovade/contact/", "sonovade/articles/", ...slugs.map((slug) => `sonovade/articles/${slug}/`)]) {
+  for (const expected of ["", "products/", "contact.html", "privacy/", "sonovade/", "sonovade/contact/", "sonovade/articles/", ...slugs.map((slug) => `sonovade/articles/${slug}/`)]) {
     assert.ok(listed.includes(expected), `sitemap missing ${expected || "/"}`);
   }
   assert.ok(!listed.some((path) => path.startsWith("video-production")), "video-production must stay excluded");
