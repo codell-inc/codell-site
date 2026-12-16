@@ -31,7 +31,7 @@ function setup({ valid = true, send = async () => {}, tag = "present", sendTo = 
   };
   const options = ["", "ソノバデについて", "ソノバデの見積もり依頼", "ソノバデの資料請求", "KiDUKiについて", "プロダクト開発相談", "その他"].map((value) => ({ value, selected: value === "", defaultSelected: value === "" }));
   const typeSelect = { options };
-  const radios = ["ソノバデの無料相談", "ソノバデの見積もり依頼", "ソノバデの資料請求", "ソノバデについて"].map(value => ({value, checked: false, defaultChecked: false}));
+  const radios = ["ソノバデの無料相談", "ソノバデの資料請求", "ソノバデについて"].map(value => ({value, checked: false, defaultChecked: false}));
   const elements = { "#contact-form": form, "#contact-status": status, "#contact-submit": button, "#contact-type": dedicated ? null : typeSelect };
   const emailjs = {
     init() {},
@@ -159,8 +159,8 @@ test("dedicated Sonovade form reports its lead to both the site and Sonovade pro
   const fixture = setup({ dedicated: true, search: "?request=quote" });
   await fixture.submit();
   assert.deepEqual(fixture.leads, [
-    ["event", "generate_lead", { send_to: measurementId, inquiry_type: "ソノバデの見積もり依頼", discovery_source: "discovery_source:private-input" }],
-    ["event", "generate_lead", { send_to: sonovadeMeasurementId, inquiry_type: "ソノバデの見積もり依頼", discovery_source: "discovery_source:private-input" }],
+    ["event", "generate_lead", { send_to: measurementId, inquiry_type: "ソノバデの無料相談", discovery_source: "discovery_source:private-input" }],
+    ["event", "generate_lead", { send_to: sonovadeMeasurementId, inquiry_type: "ソノバデの無料相談", discovery_source: "discovery_source:private-input" }],
   ]);
   assert.doesNotMatch(JSON.stringify(fixture.leads), /(name|email|message|company_name):private-input/);
 });
@@ -223,7 +223,7 @@ test("unknown inquiry requests fall back to the Sonovade inquiry", () => {
   }
 });
 
-for (const [request, type] of [["consultation", "ソノバデの無料相談"], ["quote", "ソノバデの見積もり依頼"], ["brochure", "ソノバデの資料請求"], ["", "ソノバデの無料相談"], ["__proto__", "ソノバデの無料相談"]]) {
+for (const [request, type] of [["consultation", "ソノバデの無料相談"], ["quote", "ソノバデの無料相談"], ["brochure", "ソノバデの資料請求"], ["", "ソノバデの無料相談"], ["__proto__", "ソノバデの無料相談"]]) {
   test(`dedicated Sonovade form selects ${request || "default"} and passes it to EmailJS`, async () => {
     const fixture = setup({ dedicated: true, search: `?request=${request}` });
     assert.equal(fixture.radios.filter(radio => radio.checked).length, 1);
@@ -272,7 +272,7 @@ test("Sonovade email body includes all form fields, including multiline inquiry 
   const [service, template, payload] = fixture.sends[0];
   assert.equal(service, "codell_contact");
   assert.equal(template, "codell_template");
-  assert.match(payload.message, /お問い合わせの種類: ソノバデの見積もり依頼/);
+  assert.match(payload.message, /お問い合わせの種類: ソノバデの無料相談/);
   for (const field of ["company_name", "employee_count", "department", "job_title", "name", "email", "discovery_source", "discovery_other"]) {
     assert.ok(payload.message.includes(`${field}:private-input`), `${field} missing from body`);
     assert.equal(payload[field], `${field}:private-input`);

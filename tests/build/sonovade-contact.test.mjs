@@ -8,7 +8,11 @@ const contact = await readFile(new URL("sonovade/contact/index.html", output), "
 test("dedicated contact has only Sonovade inquiry types and existing EmailJS fields", () => {
   assert.match(contact, /rel="canonical" href="https:\/\/codell.jp\/sonovade\/contact\/"/);
   assert.match(contact, /data-product="sonovade"/);
-  assert.equal([...contact.matchAll(/type="radio"/g)].length, 4);
+  assert.equal([...contact.matchAll(/type="radio"/g)].length, 3);
+  for (const label of ["無料相談・画面を見てみたい", "資料を請求したい", "その他の質問"]) {
+    assert.ok(contact.includes(label), `missing inquiry option: ${label}`);
+  }
+  assert.doesNotMatch(contact, /見積もり依頼|見積もりを依頼したい|自社で利用する場合の見積もりがほしい/);
   for (const field of ["company_name", "monthly_renovation_count", "job_title", "name", "email", "type", "discovery_source", "discovery_other", "message"]) {
     assert.match(contact, new RegExp(`name="${field}"`));
   }

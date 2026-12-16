@@ -53,7 +53,6 @@ if (form && status && submitButton) {
   if (form.dataset.product === "sonovade") {
     const requestTypes: Record<string, string> = {
       consultation: "ソノバデの無料相談",
-      quote: "ソノバデの見積もり依頼",
       brochure: "ソノバデの資料請求",
     };
     const request = params.get("request") ?? "";
